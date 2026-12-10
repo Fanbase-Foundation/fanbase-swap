@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0
+// From Uniswap V2 (https://github.com/Uniswap/v2-periphery), unmodified.
+
 pragma solidity =0.6.6;
 
 // a library for performing overflow-safe math, courtesy of DappHub (https://github.com/dapphub/ds-math)

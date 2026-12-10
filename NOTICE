@@ -1,6 +1,11 @@
 Fanbase Swap
 Copyright (c) 2026 Fanbase
 
-This product contains Uniswap V2 core and periphery
+This product is based on Uniswap V2 core and periphery
 (https://github.com/Uniswap/v2-core, https://github.com/Uniswap/v2-periphery),
-GNU General Public License v3.0, unmodified.
+GNU General Public License v3.0. Modified by Fanbase: names and the pair
+init code hash only.
+
+periphery/contracts/libraries/TransferHelper.sol is copied unmodified from
+@uniswap/lib 4.0.1-alpha (https://github.com/Uniswap/solidity-lib),
+GNU General Public License v3.0 or later.

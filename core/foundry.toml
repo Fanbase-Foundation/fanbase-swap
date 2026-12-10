@@ -1,9 +1,9 @@
-# Foundry build for Fanbase. Compiler settings match the upstream .waffle.json (audited mainnet build).
+# Foundry build for Fanbase. Compiler settings match the upstream Uniswap V2 build (.waffle.json in v2-core and v2-periphery).
 [profile.default]
 src = "contracts"
 out = "out"
 test = "test/foundry"
-libs = ["lib", "node_modules"]
+libs = ["lib"]
 solc_version = "0.5.16"
 evm_version = "istanbul"
 optimizer = true
