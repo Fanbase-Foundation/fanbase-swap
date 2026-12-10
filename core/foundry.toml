@@ -1,0 +1,13 @@
+# Foundry build for Fanbase. Compiler settings match the upstream .waffle.json (audited mainnet build).
+[profile.default]
+src = "contracts"
+out = "out"
+test = "test/foundry"
+libs = ["lib", "node_modules"]
+solc_version = "0.5.16"
+evm_version = "istanbul"
+optimizer = true
+optimizer_runs = 999999
+
+[lint]
+lint_on_build = false
