@@ -18,9 +18,9 @@ Based on [v2-core](https://github.com/Uniswap/v2-core) (`6a9e7c9`) and [v2-perip
 0x5fa74f34962a418c2cee0a022e7e7f080c3ad9db5bb8d674c342c5fb8ea4b2f9
 ```
 
-## Deployments
+## Testnet deployments
 
-Arbitrum Sepolia (testnet):
+These contracts are deployed for testing only, on Arbitrum Sepolia. There is no mainnet deployment yet.
 
 | Contract | Address |
 |---|---|
