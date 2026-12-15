@@ -1,25 +1,43 @@
 # Fanbase Swap
 
-Token swap for Fanbase, based on Uniswap V2: core (https://github.com/Uniswap/v2-core, commit `6a9e7c9`) and periphery (https://github.com/Uniswap/v2-periphery, commit `ed24991`).
+Fanbase Swap is a decentralized exchange for ERC-20 tokens. Anyone can create a pair, provide liquidity and swap. It is Uniswap V2 under the Fanbase name: the math and the logic are unchanged.
 
-Changes from Uniswap V2: names only. Contracts, the LP token ("Fanbase V2", "FNB-V2"), the flash-swap callback (`fanbaseV2Call`) and error messages are renamed, and the pair init code hash in `FanbaseV2Library` is set for the renamed pair. Math and logic are unchanged. The protocol fee is the Uniswap V2 one: when `feeTo` is set, it receives 1/6 of the 0.3% swap fee.
+## Contracts
 
-- `core/`: `FanbaseV2Factory` and `FanbaseV2Pair`, solc 0.5.16.
-- `periphery/`: `FanbaseV2Router02`, solc 0.6.6. `TransferHelper` is copied unmodified from `@uniswap/lib` 4.0.1-alpha.
-- `test/`: Foundry tests, ported from the upstream tests with the same numbers. They deploy the exact build of `core/` and `periphery/`.
+- [`FanbaseV2Factory`](core/contracts/FanbaseV2Factory.sol) creates pairs and holds the protocol fee setting.
+- [`FanbaseV2Pair`](core/contracts/FanbaseV2Pair.sol) holds the liquidity of two tokens, swaps them and issues the LP token.
+- [`FanbaseV2Router02`](periphery/contracts/FanbaseV2Router02.sol) is the entry point for users: liquidity and swaps, with ETH support, slippage limits and deadlines.
 
-Pair init code hash: `0x5fa74f34962a418c2cee0a022e7e7f080c3ad9db5bb8d674c342c5fb8ea4b2f9`.
+A swap costs 0.3%. When the protocol fee is on, 1/6 of it goes to the protocol and the rest to liquidity providers.
+
+## Differences from Uniswap V2
+
+Based on [v2-core](https://github.com/Uniswap/v2-core) (`6a9e7c9`) and [v2-periphery](https://github.com/Uniswap/v2-periphery) (`ed24991`). Only names are changed: the contracts, the LP token (`FNB-V2`), the error messages and the flash swap callback, which is `fanbaseV2Call`. The pair init code hash is therefore different:
+
+```
+0x5fa74f34962a418c2cee0a022e7e7f080c3ad9db5bb8d674c342c5fb8ea4b2f9
+```
+
+## Deployments
+
+Arbitrum Sepolia (testnet):
+
+| Contract | Address |
+|---|---|
+| FanbaseV2Factory | [`0xe4298F81A4B86857C73C1065e71aC271dacbb504`](https://sepolia.arbiscan.io/address/0xe4298F81A4B86857C73C1065e71aC271dacbb504) |
+| FanbaseV2Router02 | [`0x4F95D06A8721AFfF3e9e85972acc5Ad72079326e`](https://sepolia.arbiscan.io/address/0x4F95D06A8721AFfF3e9e85972acc5Ad72079326e) |
 
 ## Build and test
 
-```
-cd core && forge build
-cd ../periphery && forge build
-cd ../test && forge test
-```
+Requires [Foundry](https://book.getfoundry.sh).
 
-Compiler settings (optimizer 999999 runs, EVM istanbul) match the upstream Uniswap V2 build. Any change to the pair source, comments included, changes the init code hash: update `FanbaseV2Library` and run the tests, which check it.
+```
+git submodule update --init --recursive
+(cd core && forge build)
+(cd periphery && forge build)
+(cd test && forge test)
+```
 
 ## License
 
-GPL-3.0, see `core/LICENSE`, `periphery/LICENSE` and `NOTICE`.
+GPL-3.0, see [`core/LICENSE`](core/LICENSE), [`periphery/LICENSE`](periphery/LICENSE) and [`NOTICE`](NOTICE).
